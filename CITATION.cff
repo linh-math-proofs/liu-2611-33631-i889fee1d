@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Constant-Factor Extension-Complexity Savings in Cartesian Squares of Polytopes"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "We answer the open question in Section 7.3 of Minhao Liu's Unbounded savings in the extension complexity of Cartesian products. For every integer n >= 1, we construct a positive-dimensional rational polytope R_n with 322n <= xc(R_n) <= (323 + 2^3211)n and deficit delta(R_n,R_n) >= n/300. Hence the relative saving delta(R_n,R_n)/(2 xc(R_n)) is at least 1/(600(323 + 2^3211)) for every n. The proof uses a fixed-size incidence block with distinct rational slice parameters, a stability and charging argument for arbitrary nonnegative factorizations, and a facet-wedge transfer."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25040939"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25040939"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "extension complexity"
+  - "extended formulation"
+  - "Cartesian product"
+  - "nonnegative rank"
+  - "slack matrix"
+  - "facet wedge"
+references:
+  - type: article
+    title: "Unbounded savings in the extension complexity of Cartesian products"
+    authors:
+      - given-names: "Minhao"
+        family-names: "Liu"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.33631"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2611.33631"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Constant-Factor Extension-Complexity Savings in Cartesian Squares of Polytopes"
+  description: "We answer the open question in Section 7.3 of Minhao Liu's Unbounded savings in the extension complexity of Cartesian products. For every integer n >= 1, we construct a positive-dimensional rational polytope R_n with 322n <= xc(R_n) <= (323 + 2^3211)n and deficit delta(R_n,R_n) >= n/300. Hence the relative saving delta(R_n,R_n)/(2 xc(R_n)) is at least 1/(600(323 + 2^3211)) for every n. The proof uses a fixed-size incidence block with distinct rational slice parameters, a stability and charging argument for arbitrary nonnegative factorizations, and a facet-wedge transfer."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["cs.DM"]
+  msc2020: ["52B12", "15A23", "90C05", "90C57"]
+
+sources:
+  - title: "Constant-Factor Extension-Complexity Savings in Cartesian Squares of Polytopes"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Unbounded savings in the extension complexity of Cartesian products"
+    authors:
+      - "Minhao Liu"
+    id: "arxiv:2611.33631"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.33631"
+    relationship: "background"
+    note: "Answers the open question posed in Section 7.3. Liu's Theorem 1 gives unbounded absolute savings for identical squares but does not establish a constant relative saving."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "The formalization proves the affirmative answer to Liu's Section 7.3 question: a sequence of polytopes has extension complexity tending to infinity and a uniform positive lower bound on delta(R_i,R_i)/(2 xc(R_i)). For each n >= 1 it proves existence with 322n <= xc(R_n) <= (323 + 2^3211)n and delta(R_n,R_n) >= n/300."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "GPT-6 Luna assisted proof development and manuscript drafting. The mathematical lower bound applies to arbitrary real nonnegative factorizations, and Lean checks the full quantified result using standard axioms. The companion Python verifier uses exact rational and integer arithmetic: it checks the reduced incidence graph at N=2 and its target decompositions, enumerates all 15,504 five-generator support multisets, and checks error inequalities at selected n. These finite checks are supplementary and do not replace the universal proof; no numerical LP output is used."
+
+fidelity:
+  divergences: "The exported Lean theorem proves the all-n affirmative answer and positive relative-saving conclusion from 322n <= xc(R_n) <= (323 + 2^3211)n and delta(R_n,R_n) >= n/300. It does not formalize the hand proof's rationality claim for R_n or its sharper deficit estimate delta(R_n,R_n) >= (5/1401)n. The exact-arithmetic Python script checks finite structural data and selected parameter values, not the universal quantifier."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "Liu2611"
+  statements:
+    - source: "Constant-Factor Extension-Complexity Savings in Cartesian Squares of Polytopes"
+      lean: "Liu2611.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
