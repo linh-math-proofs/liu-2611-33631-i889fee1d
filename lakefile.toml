@@ -1,0 +1,45 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "BlockConstruction", "CoarseGraph", "LowerBound", "PolytopeTransfer", "StarLocking", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "BlockConstruction"
+roots = ["BlockConstruction"]
+
+[[lean_lib]]
+name = "CoarseGraph"
+roots = ["CoarseGraph"]
+
+[[lean_lib]]
+name = "LowerBound"
+roots = ["LowerBound"]
+
+[[lean_lib]]
+name = "PolytopeTransfer"
+roots = ["PolytopeTransfer"]
+
+[[lean_lib]]
+name = "StarLocking"
+roots = ["StarLocking"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

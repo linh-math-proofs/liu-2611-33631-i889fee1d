@@ -8,6 +8,7 @@
 We answer the open question in Section 7.3 of Minhao Liu's Unbounded savings in the extension complexity of Cartesian products. For every integer n >= 1, we construct a positive-dimensional rational polytope R_n with 322n <= xc(R_n) <= (323 + 2^3211)n and deficit delta(R_n,R_n) >= n/300. Hence the relative saving delta(R_n,R_n)/(2 xc(R_n)) is at least 1/(600(323 + 2^3211)) for every n. The proof uses a fixed-size incidence block with distinct rational slice parameters, a stability and charging argument for arbitrary nonnegative factorizations, and a facet-wedge transfer.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
+- **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 8 Lean modules (7,863 lines total), including the 99-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
@@ -36,13 +37,15 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 ## How to verify
 
 **Prerequisites:**
-- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
 - **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
 - **Python 3.10+:** Install required packages: `pip install sympy`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d
 cd liu-2611-33631-i889fee1d
+lake exe cache get   # fetch prebuilt Mathlib .olean files
+lake build
 lake env lean --stdin <<< $'import Solution\n#print axioms Liu2611.main_target'
 lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
 python3 -m pip install sympy
@@ -61,6 +64,7 @@ python3 scripts/verify_alt.py
 | [`BlockConstruction.lean`](BlockConstruction.lean), [`CoarseGraph.lean`](CoarseGraph.lean), [`LowerBound.lean`](LowerBound.lean), [`PolytopeTransfer.lean`](PolytopeTransfer.lean), [`StarLocking.lean`](StarLocking.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
 | [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) | Human review guide: verbatim specification, module map, anti-cheating scan, and trust base |
 | [`scripts/verify_alt.py`](scripts/verify_alt.py) | Independent standalone verification script(s) |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
@@ -68,8 +72,8 @@ python3 scripts/verify_alt.py
 ## Trust base
 
 You trust:
-- the Lean `4` kernel;
-- Mathlib and its pinned dependencies in `lake-manifest.json`;
+- the Lean `v4.35.0` kernel;
+- Mathlib (`56a005855ea1`) and its pinned dependencies in `lake-manifest.json`;
 - [`Challenge.lean`](Challenge.lean) (or the top-level theorem statements) and the Mathlib definitions it uses.
 
 All proof modules are compiled from source and checked by Lean's kernel.
