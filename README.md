@@ -1,9 +1,17 @@
 # Constant-Factor Extension-Complexity Savings in Cartesian Squares of Polytopes
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25040939](https://doi.org/10.5281/zenodo.25040939)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25033799](https://doi.org/10.5281/zenodo.25033799)  
 **Source Problem:** [arXiv:2611.33631](https://arxiv.org/abs/2611.33631)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25033799)
 
 We answer the open question in Section 7.3 of Minhao Liu's Unbounded savings in the extension complexity of Cartesian products. For every integer n >= 1, we construct a positive-dimensional rational polytope R_n with 322n <= xc(R_n) <= (323 + 2^3211)n and deficit delta(R_n,R_n) >= n/300. Hence the relative saving delta(R_n,R_n)/(2 xc(R_n)) is at least 1/(600(323 + 2^3211)) for every n. The proof uses a fixed-size incidence block with distinct rational slice parameters, a stability and charging argument for arbitrary nonnegative factorizations, and a facet-wedge transfer.
 
@@ -95,7 +103,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Constant-Factor Extension-Complexity Savings in Cartesian Squares of Polytopes},
   year         = {2026},
-  doi          = {10.5281/zenodo.25040939},
-  url          = {https://doi.org/10.5281/zenodo.25040939}
+  doi          = {10.5281/zenodo.25033799},
+  url          = {https://doi.org/10.5281/zenodo.25033799}
 }
 ```
