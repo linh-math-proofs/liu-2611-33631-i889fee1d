@@ -13,7 +13,7 @@
 
 **Download:** [Overview PDF](https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/liu-2611-33631-i889fee1d/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25033799)
 
-We answer the open question in Section 7.3 of Minhao Liu's Unbounded savings in the extension complexity of Cartesian products. For every integer n >= 1, we construct a positive-dimensional rational polytope R_n with 322n <= xc(R_n) <= (323 + 2^3211)n and deficit delta(R_n,R_n) >= n/300. Hence the relative saving delta(R_n,R_n)/(2 xc(R_n)) is at least 1/(600(323 + 2^3211)) for every n. The proof uses a fixed-size incidence block with distinct rational slice parameters, a stability and charging argument for arbitrary nonnegative factorizations, and a facet-wedge transfer.
+We answer affirmatively the open question in Section 7.3 of Minhao Liu's *Unbounded savings in the extension complexity of Cartesian products* ([arXiv:2611.33631](https://arxiv.org/abs/2611.33631)). Comparator checks the affirmative answer (`Liu2611.answer = true`) and the existence theorem `Liu2611.main_target`: there exists a sequence of polytopes $R_i \subseteq \mathbb{R}^{d_i}$ with $\operatorname{xc}(R_i) \to \infty$ and a uniform positive lower bound $c > 0$ on the relative saving $\delta(R_i, R_i) / (2\operatorname{xc}(R_i))$. As supporting results proved in Lean (`exists_Rn_of_pos` in [`Solution.lean`](Solution.lean), not part of the compared `Challenge.lean` statement), the formalization establishes for every integer $n \ge 1$ a polytope $R_n$ with $322n \le \operatorname{xc}(R_n) \le (323 + 2^{3211})n$ and $\delta(R_n, R_n) \ge n/300$, yielding $c = 1/(600(323 + 2^{3211}))$. The accompanying manuscript [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) additionally establishes that the constructed polytopes $R_n$ are rational and gives the sharper deficit bound $\delta(R_n, R_n) \ge (5/1401)n$; neither rationality nor the $5/1401$ constant is formalized in Lean. The proof adapts Liu's choice-lifted bipartite incidence construction, star-locking framework, splitting lemma, and facet-wedge transfer to a fixed-size block with distinct rational slice moduli $\theta_i = i/(n+1)$, combined with a new two-block rigidity and balanced-measure multigraph charging lower bound.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
@@ -28,7 +28,7 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (99 lines, S
 | `Liu2611.answer` | exported answer / definition | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 | `Liu2611.main_target` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 
-**Scope:** The formalization proves the affirmative answer to Liu's Section 7.3 question: a sequence of polytopes has extension complexity tending to infinity and a uniform positive lower bound on delta(R_i,R_i)/(2 xc(R_i)). For each n >= 1 it proves existence with 322n <= xc(R_n) <= (323 + 2^3211)n and delta(R_n,R_n) >= n/300.
+**Scope:** Comparator checks two declarations against `Challenge.lean`: `Liu2611.answer` (defined as `true` in `Solution.lean`) and `Liu2611.main_target`, which proves the existence statement `LiuOpenQuestion` (a sequence of real polytopes `R_i` with `xc(R_i) -> infinity`, `xc(R_i) > 0`, and a uniform constant `c > 0` such that `delta(R_i, R_i)/(2 xc(R_i)) >= c` for all `i`). As supporting internal results proved in Lean (`exists_Rn_of_pos` in `Solution.lean` and its imported proof modules, not stated in `Challenge.lean` or compared by Comparator), the formalization proves for every `n >= 1` the existence of a real polytope `R_n` with `322n <= xc(R_n) <= (323 + 2^3211)n` and `delta(R_n, R_n) >= n/300`, yielding `c = 1/(600(323 + 2^3211))`. The accompanying manuscript `RESEARCH_NOTE.pdf` additionally claims and proves by hand that `R_n` is rational and satisfies the sharper deficit estimate `delta(R_n, R_n) >= (5/1401)n`; neither rationality nor the `5/1401` constant is formalized in Lean.
 
 See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
 
@@ -88,7 +88,7 @@ All proof modules are compiled from source and checked by Lean's kernel.
 
 ## Notes
 
-- **AI assistance.** The proof search, computational verification, Lean formalization, and exposition were developed with extensive assistance from AI language models. AI systems are not authors; the author takes full responsibility for the released work.
+- **AI assistance.** Consistent with `RESEARCH_NOTE.pdf`, GPT-6 Luna did the bulk of the work on developing the mathematical proof and drafting the manuscript prose, alongside AI-assisted computational verification and Lean 4 formalization. AI systems are not authors; the author takes full responsibility for the released work.
 
 ## License
 
